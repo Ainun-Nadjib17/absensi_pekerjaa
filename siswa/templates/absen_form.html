@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Absen Siswa</title>
+    <title>Absen Pekerja</title>
 
     <style>
         body {
@@ -86,27 +86,17 @@
             text-align: center;
             display: none;
         }
-
-        .gps-ok {
-            color: green;
-            font-weight: bold;
-        }
-
-        .gps-failed {
-            color: red;
-            font-weight: bold;
-        }
     </style>
 
 </head>
 <body>
 
     <div class="container">
-        <h2>Absensi Siswa</h2>
+        <h2>Absensi Pekerja</h2>
         <div class="info">
             <b>{{ siswa.nama }}</b><br>
-            NIS: {{ siswa.nis }}<br>
-            Kelas: {{ siswa.kelas }}
+            Jabatan: {{ siswa.jabatan }}<br>
+            Shift: {{ siswa.shift }}
         </div>
 
         <form method="POST" enctype="multipart/form-data">
@@ -121,22 +111,22 @@
             </select>
 
             <label>Jenis Absen</label>
-<select name="jenis_absen" required>
-    <option value="Masuk">Jam Masuk</option>
-    <option value="Pulang">Jam Pulang</option>
-</select>
+            <select name="jenis_absen" required>
+                <option value="Masuk">Jam Masuk</option>
+                <option value="Pulang">Jam Pulang</option>
+            </select>
 
-
-            <label>Selfie Untuk Bukti Kehadiran</label>
+            <label>Foto Selfie Bukti Kehadiran</label>
             <p style="font-size:12px; color:#555; margin-top:-5px;">
-                *Pastikan Anda memberikan izin kamera untuk mengambil selfie.*
+                *Wajib mengambil foto langsung dari kamera (anti curang).*
             </p>
             <input type="file" name="bukti" accept="image/*" capture="user" required>
 
-            <!-- Hidden input lokasi -->
+            <!-- Hidden lokasi otomatis -->
             <p style="font-size:12px; color:#555; margin-top:10px;">
-                *Aktifkan GPS & berikan izin lokasi agar sistem dapat mengambil lokasi Anda.*
+                *GPS aktif untuk mendeteksi lokasi otomatis.*
             </p>
+
             <input type="hidden" name="latitude" id="latitude">
             <input type="hidden" name="longitude" id="longitude">
 
@@ -146,70 +136,63 @@
         </form>
     </div>
 
-   <script>
-const gpsStatus = document.getElementById("gpsStatus");
-const latInput = document.getElementById("latitude");
-const lonInput = document.getElementById("longitude");
+    <script>
+        const gpsStatus = document.getElementById("gpsStatus");
+        const latInput = document.getElementById("latitude");
+        const lonInput = document.getElementById("longitude");
 
-// Ambil GPS langsung dari perangkat
-function getDeviceLocation() {
-    gpsStatus.style.display = "block";
-    gpsStatus.innerHTML = "Mengambil lokasi dari GPS perangkat...";
+        function getDeviceLocation() {
+            gpsStatus.style.display = "block";
+            gpsStatus.innerHTML = "Mengambil lokasi dari GPS perangkat...";
 
-    navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-            let lat = pos.coords.latitude;
-            let lon = pos.coords.longitude;
-            let acc = pos.coords.accuracy;
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    let lat = pos.coords.latitude;
+                    let lon = pos.coords.longitude;
+                    let acc = pos.coords.accuracy;
 
-            latInput.value = lat;
-            lonInput.value = lon;
+                    latInput.value = lat;
+                    lonInput.value = lon;
 
-            gpsStatus.innerHTML = `Lokasi GPS berhasil: <b>${Math.round(acc)}m</b>`;
+                    gpsStatus.innerHTML = `Lokasi GPS berhasil: <b>${Math.round(acc)}m</b>`;
 
-            // Jika akurasi buruk (>70m), fallback ke Google Geo API
-            if (acc > 70) {
-                gpsStatus.innerHTML += "<br>Akurasi kurang bagus, mencoba metode lain...";
-                await getGoogleLocation();
-            }
-        },
-        async (err) => {
-            gpsStatus.innerHTML = "GPS gagal, mencoba metode GeoLocation API...";
-            await getGoogleLocation();
-        },
-        {
-            enableHighAccuracy: true,
-            timeout: 8000,
-            maximumAge: 0
+                    if (acc > 70) {
+                        gpsStatus.innerHTML += "<br>Akurasi kurang bagus, mencoba metode lain...";
+                        await getGoogleLocation();
+                    }
+                },
+                async () => {
+                    gpsStatus.innerHTML = "GPS gagal, mencoba metode GeoLocation API...";
+                    await getGoogleLocation();
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 8000,
+                    maximumAge: 0
+                }
+            );
         }
-    );
-}
 
-// Fallback Google API
-async function getGoogleLocation() {
-    try {
-        const response = await fetch(
-            "https://www.googleapis.com/geolocation/v1/geolocate?key=YOUR_API_KEY",
-            { method: "POST" }
-        );
+        async function getGoogleLocation() {
+            try {
+                const response = await fetch(
+                    "https://www.googleapis.com/geolocation/v1/geolocate?key=YOUR_API_KEY",
+                    { method: "POST" }
+                );
 
-        const data = await response.json();
-        latInput.value = data.location.lat;
-        lonInput.value = data.location.lng;
+                const data = await response.json();
+                latInput.value = data.location.lat;
+                lonInput.value = data.location.lng;
 
-        gpsStatus.innerHTML = `Lokasi Google API didapat<br>Akurasi: <b>${Math.round(data.accuracy)}m</b>`;
+                gpsStatus.innerHTML = `Lokasi Google API didapat<br>Akurasi: <b>${Math.round(data.accuracy)}m</b>`;
 
-    } catch (err) {
-        gpsStatus.innerHTML = "Gagal semua metode mendapatkan lokasi.";
-    }
-}
+            } catch (err) {
+                gpsStatus.innerHTML = "Gagal semua metode mendapatkan lokasi.";
+            }
+        }
 
-getDeviceLocation();
-</script>
-
-
-
-
+        getDeviceLocation();
+    </script>
 
 </body>
 </html>

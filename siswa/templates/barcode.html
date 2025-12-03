@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Barcode Siswa</title>
+    <title>Barcode Pekerja</title>
 
     <style>
         body {
@@ -57,7 +57,8 @@
         <h1>Barcode {{ siswa.nama }}</h1>
 
         <p><strong>Nama:</strong> {{ siswa.nama }}</p>
-        <p><strong>Kelas:</strong> {{ siswa.kelas }}</p>
+        <p><strong>Jabatan:</strong> {{ siswa.jabatan }}</p>
+        <p><strong>Shift:</strong> {{ siswa.shift }}</p>
 
         <img src="{{ siswa.barcode.url }}" width="250">
 

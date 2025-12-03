@@ -6,7 +6,8 @@ def generate_barcode(instance):
     filename = f"{instance.nama.replace(' ', '_')}.png"
     filepath = os.path.join("barcode", filename)
 
-    data = f"{instance.id}|{instance.nis}"
+    # barcode data: id | jabatan
+    data = f"{instance.id}|{instance.jabatan}"
     full_path = os.path.join("media", filepath)
 
     img = qrcode.make(data)
@@ -17,8 +18,8 @@ def generate_barcode(instance):
 
 class Siswa(models.Model):
     nama = models.CharField(max_length=200)
-    nis = models.CharField(max_length=100, unique=True)
-    kelas = models.CharField(max_length=50)
+    jabatan = models.CharField(max_length=100, unique=True)   # nis → jabatan
+    shift = models.CharField(max_length=50)                   # kelas → shift
     barcode = models.ImageField(upload_to='barcode/', null=True, blank=True)
 
     def save(self, *args, **kwargs):
@@ -29,7 +30,7 @@ class Siswa(models.Model):
             super().save(update_fields=["barcode"])
 
     def __str__(self):
-        return f"{self.nama} ({self.kelas})"
+        return f"{self.nama} ({self.shift})"
 
 
 class Absensi(models.Model):
@@ -39,7 +40,6 @@ class Absensi(models.Model):
     status = models.CharField(max_length=50)
     bukti_surat = models.ImageField(upload_to='bukti/', null=True, blank=True)
 
-    # ➕ Tambahan fitur
     jenis_absen = models.CharField(
         max_length=20,
         choices=[('Masuk', 'Masuk'), ('Pulang', 'Pulang')],

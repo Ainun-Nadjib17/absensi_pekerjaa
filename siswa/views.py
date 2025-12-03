@@ -15,7 +15,8 @@ def registrasi(request):
         if form.is_valid():
             siswa = form.save()
 
-            qr_data = f"{siswa.id}|{siswa.nis}"
+            # QR data: id | jabatan
+            qr_data = f"{siswa.id}|{siswa.jabatan}"
             qr_img = qrcode.make(qr_data)
 
             buffer = BytesIO()
@@ -43,11 +44,11 @@ def scan(request):
 
 def absen(request, data):
     try:
-        id_siswa, nis = data.split("|")
+        id_siswa, jabatan = data.split("|")
     except ValueError:
         return render(request, "error.html", {"msg": "QR Code tidak valid"})
 
-    siswa = get_object_or_404(Siswa, id=id_siswa, nis=nis)
+    siswa = get_object_or_404(Siswa, id=id_siswa, jabatan=jabatan)
 
     if request.method == "POST":
         status = request.POST.get("status")
@@ -59,7 +60,7 @@ def absen(request, data):
 
         # Logika telat
         if jenis_absen == "Masuk":
-            batas = time(8, 0)  
+            batas = time(8, 0)
             if now > batas:
                 telat = True
 

@@ -2,414 +2,227 @@
 <html>
 <head>
     <title>Dashboard</title>
+
     <style>
         * {
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
             min-height: 100vh;
-            overflow-x: hidden;
         }
 
-        /* Burger Navigation */
+        /* NAVBAR */
         .navbar {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(45, 137, 255, 0.95);
-            backdrop-filter: blur(20px);
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            top: 0; left: 0; right: 0;
+            background: rgba(45,137,255,.92);
+            backdrop-filter: blur(15px);
+            padding: 15px 25px;
+            display:flex; justify-content:space-between; align-items:center;
+            z-index:1000;
+            box-shadow:0 5px 20px rgba(0,0,0,.15);
         }
 
         .nav-title {
-            color: white;
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+            color:#fff; font-size:22px; font-weight:700;
         }
 
         .burger-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            z-index: 1001;
+            background:none; border:none; cursor:pointer;
+            display:flex; flex-direction:column; gap:5px;
         }
 
         .burger-line {
-            width: 28px;
-            height: 3px;
-            background: white;
-            border-radius: 2px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width:26px; height:3px;
+            background:#fff; border-radius:4px;
+            transition:.3s;
         }
 
         .burger-btn.active .burger-line:nth-child(1) {
-            transform: rotate(45deg) translate(6px, 6px);
+            transform:rotate(45deg) translate(6px,6px);
         }
-
         .burger-btn.active .burger-line:nth-child(2) {
-            opacity: 0;
+            opacity:0;
         }
-
         .burger-btn.active .burger-line:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
+            transform:rotate(-45deg) translate(6px,-6px);
         }
 
         .nav-menu {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 280px;
-            height: 100vh;
-            background: rgba(45, 137, 255, 0.98);
-            backdrop-filter: blur(20px);
-            padding: 100px 30px 30px;
-            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            position:fixed;
+            top:0; right:-100%;
+            width:260px; height:100vh;
+            background:rgba(45,137,255,.95);
+            padding:90px 25px;
+            backdrop-filter:blur(15px);
+            transition:.35s;
         }
 
-        .nav-menu.active {
-            right: 0;
-        }
+        .nav-menu.active { right:0; }
 
         .nav-item {
-            display: block;
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 600;
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
+            display:block;
+            color:#fff; font-size:18px;
+            text-decoration:none;
+            padding:14px 0;
+            border-bottom:1px solid rgba(255,255,255,.15);
+            transition:.3s;
         }
 
-        .nav-item:hover {
-            transform: translateX(10px);
-            color: #dbeafe;
-        }
+        .nav-item:hover { padding-left:10px; color:#dbeafe; }
 
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            left: -100%;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .nav-item:hover::before {
-            left: 100%;
-        }
-
-        /* Main Content */
+        /* CONTENT */
         .main-content {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 20px 40px;
+            padding:110px 20px;
+            display:flex; justify-content:center;
         }
 
         .dashboard-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 60px 40px;
-            text-align: center;
-            max-width: 600px;
-            width: 100%;
-            box-shadow: 
-                0 25px 50px -12px rgba(0, 0, 0, 0.25),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
+            background:#fff; padding:50px 35px;
+            max-width:600px; width:100%;
+            border-radius:22px;
+            box-shadow:0 20px 45px rgba(0,0,0,.1);
+            text-align:center;
+            position:relative;
         }
 
         .dashboard-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #2d89ff, #4f46e5, #7c3aed, #ec4899);
-            background-size: 300% 100%;
-            animation: gradientShift 3s ease infinite;
+            content:'';
+            position:absolute; top:0; left:0; right:0;
+            height:4px;
+            background:linear-gradient(90deg,#2d89ff,#4f46e5,#7c3aed,#ec4899);
+            background-size:300% 100%;
+            animation:strip 3s infinite;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+        @keyframes strip {
+            0%,100%{background-position:0%}
+            50%{background-position:100%}
         }
 
         .title {
-            font-size: 36px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #2d89ff, #4f46e5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 12px;
-            letter-spacing: -1px;
+            font-size:32px; font-weight:800;
+            background:linear-gradient(135deg,#2d89ff,#4f46e5);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
         }
 
         .subtitle {
-            color: #6b7280;
-            font-size: 18px;
-            margin-bottom: 48px;
-            font-weight: 400;
-            line-height: 1.6;
+            margin:12px 0 40px;
+            color:#6b7280; font-size:17px;
         }
 
         .action-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 32px;
-            margin-top: 20px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
         }
 
         .action-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border: 2px solid rgba(45, 137, 255, 0.1);
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .action-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(45, 137, 255, 0.1), transparent);
-            transition: left 0.6s;
+            padding:35px 25px;
+            background:#fafafa;
+            border:2px solid rgba(45,137,255,.1);
+            border-radius:18px;
+            text-decoration:none; color:#333;
+            display:flex; flex-direction:column;
+            align-items:center; gap:10px;
+            transition:.25s;
+            box-shadow:0 8px 20px rgba(0,0,0,.05);
         }
 
         .action-card:hover {
-            transform: translateY(-12px) scale(1.02);
-            border-color: #2d89ff;
-            box-shadow: 
-                0 25px 50px -12px rgba(45, 137, 255, 0.25),
-                0 0 0 1px rgba(45, 137, 255, 0.1);
-        }
-
-        .action-card:hover::before {
-            left: 100%;
+            transform:translateY(-8px);
+            border-color:#2d89ff;
+            box-shadow:0 18px 40px rgba(45,137,255,.25);
         }
 
         .action-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            transition: all 0.3s ease;
+            width:60px; height:60px;
+            border-radius:16px;
+            font-size:26px;
+            display:flex; justify-content:center; align-items:center;
+            background:#2d89ff; color:#fff;
         }
 
-        .action-card:nth-child(1) .action-icon {
-            background: linear-gradient(135deg, #2d89ff, #4f46e5);
-        }
+        .action-title { font-size:20px; font-weight:700; }
+        .action-desc { font-size:14px; color:#6b7280; }
 
-        .action-card:nth-child(2) .action-icon {
-            background: linear-gradient(135deg, #10b981, #34d399);
-        }
-
-        .action-card:hover .action-icon {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .action-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 8px;
-        }
-
-        .action-desc {
-            color: #6b7280;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .floating-shapes {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .shape {
-            position: absolute;
-            opacity: 0.05;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .shape1 {
-            width: 80px;
-            height: 80px;
-            background: #2d89ff;
-            border-radius: 50%;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .shape2 {
-            width: 120px;
-            height: 120px;
-            background: #4f46e5;
-            border-radius: 20%;
-            bottom: 20%;
-            right: 15%;
-            animation-delay: 5s;
-        }
-
-        .shape3 {
-            width: 60px;
-            height: 60px;
-            background: #7c3aed;
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-            top: 60%;
-            left: 15%;
-            animation-delay: 10s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            33% { transform: translateY(-30px) rotate(120deg); }
-            66% { transform: translateY(20px) rotate(240deg); }
-        }
-
-        @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 40px 24px;
-                margin: 20px;
-            }
-            
-            .title {
-                font-size: 28px;
-            }
-            
-            .action-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            
-            .nav-menu {
-                width: 100%;
-                padding: 100px 20px 20px;
-            }
+        @media(max-width:768px){
+            .dashboard-container { padding:35px 25px; }
+            .title { font-size:28px; }
         }
     </style>
 </head>
-<body>
-    <!-- Floating Background Shapes -->
-    <div class="floating-shapes">
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-        <div class="shape shape3"></div>
-    </div>
 
-    <!-- Navigation -->
+<body>
+
+    <!-- NAV -->
     <nav class="navbar">
         <div class="nav-title">📊 Absensi</div>
+
         <button class="burger-btn" id="burgerBtn">
             <span class="burger-line"></span>
             <span class="burger-line"></span>
             <span class="burger-line"></span>
         </button>
-        
+
         <div class="nav-menu" id="navMenu">
             <a href="{% url 'registrasi' %}" class="nav-item">👤 Registrasi</a>
             <a href="{% url 'scan' %}" class="nav-item">📱 Absen</a>
+            <a href="{% url 'about' %}" class="nav-item">ℹ️ Tentang Kami</a>
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- CONTENT -->
     <div class="main-content">
         <div class="dashboard-container">
             <h1 class="title">Dashboard Absensi</h1>
             <p class="subtitle">Pilih aksi yang ingin Anda lakukan untuk mengelola absensi</p>
-            
+
             <div class="action-grid">
+
                 <a href="{% url 'registrasi' %}" class="action-card">
                     <div class="action-icon">👤</div>
                     <div class="action-title">Registrasi</div>
-                    <div class="action-desc">Daftarkan diri Anda untuk pertama kali</div>
+                    <div class="action-desc">Daftarkan diri Anda</div>
                 </a>
-                
+
                 <a href="{% url 'scan' %}" class="action-card">
                     <div class="action-icon">📱</div>
                     <div class="action-title">Absen</div>
-                    <div class="action-desc">Scan QR Code untuk mencatat kehadiran</div>
+                    <div class="action-desc">Scan barcode untuk absen</div>
                 </a>
 
                 <a href="{% url 'about' %}" class="action-card">
-                    <div class="action-icon">📱</div>
+                    <div class="action-icon">ℹ️</div>
                     <div class="action-title">Tentang Kami</div>
-                    <div class="action-desc">Klik untuk mengetahui Tentang Kami</div>
+                    <div class="action-desc">Informasi aplikasi</div>
                 </a>
+
             </div>
         </div>
     </div>
 
     <script>
-        const burgerBtn = document.getElementById('burgerBtn');
-        const navMenu = document.getElementById('navMenu');
+        const btn = document.getElementById('burgerBtn');
+        const menu = document.getElementById('navMenu');
 
-        burgerBtn.addEventListener('click', () => {
-            burgerBtn.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+        btn.onclick = () => {
+            btn.classList.toggle('active');
+            menu.classList.toggle('active');
+        };
 
-        // Close menu when clicking on nav item
         document.querySelectorAll('.nav-item').forEach(item => {
-            item.addEventListener('click', () => {
-                burgerBtn.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // Close menu on outside click
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
-                burgerBtn.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
+            item.onclick = () => {
+                btn.classList.remove('active');
+                menu.classList.remove('active');
+            };
         });
     </script>
+
 </body>
 </html>
