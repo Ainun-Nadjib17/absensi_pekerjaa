@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Developer</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: 
+                radial-gradient(ellipse at top left, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            background: white;
+            padding: 30px;
+            margin: 45px auto;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+            animation: fade 0.5s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #4c1d95;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4c1d95;
+            margin-top: 25px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            display: inline-block;
+            background: #6d28d9;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #5b21b6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Tentang Aplikasi</h2>
+        <div class="subtitle">Absensi Digital & Informasi Developer</div>
+
+        <div class="section-title">📌 Tentang Developer</div>
+        <p>
+            Aplikasi ini dikembangkan oleh seorang pelajar SMK jurusan Rekayasa Perangkat Lunak (RPL) 
+            yang juga aktif dalam dunia <b>Web Development</b> dan <b>Cyber Security</b>.  
+            Developer memiliki pengalaman dalam membuat website dengan Laravel, Django, serta aplikasi mobile 
+            menggunakan Flutter. Selain itu, developer juga mempelajari <b>pentesting, Python, dan OSINT tools</b>.
+        </p>
+
+        <p>
+            Aplikasi ini dibuat sebagai sarana untuk meningkatkan kemampuan dalam pembuatan sistem real-time, 
+            integrasi kamera, dan pengambilan lokasi GPS untuk keperluan absensi.
+        </p>
+
+        <div class="section-title">📝 Tentang Aplikasi Absensi Digital</div>
+        <p>
+            Absensi Digital adalah sistem yang dirancang untuk memudahkan sekolah dalam proses presensi siswa.  
+            Dengan teknologi QR Code, kamera, dan GPS, aplikasi ini memastikan bahwa setiap absensi:
+        </p>
+
+        <ul style="margin-left: 18px; line-height: 1.6;">
+            <li>Lebih cepat dan efisien</li>
+            <li>Menggunakan bukti selfie untuk validasi kehadiran</li>
+            <li>Menangkap lokasi GPS agar absen tetap aman dan akurat</li>
+            <li>Mencegah kecurangan absensi seperti titip absen</li>
+            <li>Mempermudah guru atau admin dalam memonitor data absensi</li>
+        </ul>
+
+        <p>
+            Aplikasi ini dikembangkan menggunakan <b>Django</b> dan dipadukan dengan HTML, CSS, dan teknologi browser 
+            seperti kamera & geolocation untuk membuat sistem absensi yang aman dan modern.
+        </p>
+
+        <center>
+            <a href="{% url 'dashboard' %}" class="back-btn">Kembali ke Dashboard</a>
+        </center>
+
+        <div class="footer">
+            © 2025 Absensi Digital — Developed with dedication
+        </div>
+
+    </div>
+
+</body>
+</html>

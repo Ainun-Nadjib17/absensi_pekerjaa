@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Siswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2d89ff, #4f46e5, #7c3aed, #10b981, #f59e0b);
+            background-size: 300% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2d89ff, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .form-body {
+            margin-bottom: 32px;
+        }
+
+        /* Custom Form Styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-field label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-field label::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #2d89ff, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .form-field:nth-child(1) label::before { content: '👤'; }
+        .form-field:nth-child(2) label::before { content: '📧'; }
+        .form-field:nth-child(3) label::before { content: '📱'; }
+        .form-field:nth-child(4) label::before { content: '🏫'; }
+        .form-field:nth-child(5) label::before { content: '🎂'; }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fafbfc;
+            color: #1f2937;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: #2d89ff;
+            background: white;
+            box-shadow: 
+                0 0 0 3px rgba(45, 137, 255, 0.1),
+                0 10px 20px rgba(45, 137, 255, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .form-field input::placeholder {
+            color: #9ca3af;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #2d89ff, #4f46e5);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 20px 25px -5px rgba(45, 137, 255, 0.3),
+                0 10px 10px -5px rgba(45, 137, 255, 0.2);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        /* Django Form Specific */
+        .form-field p {
+            margin: 0;
+        }
+
+        /* Error Styling */
+        .form-field.has-error input,
+        .form-field.has-error select,
+        .form-field.has-error textarea {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .errorlist {
+            list-style: none;
+            margin: 8px 0 0 0;
+            padding: 0;
+            color: #ef4444;
+            font-size: 14px;
+        }
+
+        .errorlist li {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding: 8px 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+        }
+
+        .errorlist li::before {
+            content: '⚠️';
+            font-size: 12px;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(45, 137, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-circle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .form-container .form-body {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 32px 24px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="floating-elements">
+            <div class="floating-circle"></div>
+            <div class="floating-circle"></div>
+        </div>
+        
+        <div class="form-header">
+            <h1>Registrasi Siswa</h1>
+            <p class="form-subtitle">Isi data dengan lengkap dan benar</p>
+        </div>
+
+        <div class="form-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Daftar Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auto-style Django form fields
+        document.addEventListener('DOMContentLoaded', function() {
+            const formFields = document.querySelectorAll('p.field');
+            formFields.forEach((field, index) => {
+                // Wrap each field in our custom structure
+                const label = field.querySelector('label');
+                const input = field.querySelector('input, select, textarea');
+                
+                if (label && input) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'form-field';
+                    
+                    label.className = 'form-label';
+                    wrapper.appendChild(label);
+                    wrapper.appendChild(input);
+                    
+                    // Move error lists
+                    const errors = field.querySelectorAll('ul.errorlist');
+                    errors.forEach(error => {
+                        wrapper.appendChild(error);
+                        wrapper.classList.add('has-error');
+                    });
+                    
+                    field.parentNode.replaceChild(wrapper, field);
+                }
+                
+                // Add field counter
+                if (input) {
+                    const fieldCount = index + 1;
+                    input.addEventListener('input', function() {
+                        if (this.value.trim()) {
+                            this.parentElement.classList.add('filled');
+                        } else {
+                            this.parentElement.classList.remove('filled');
+                        }
+                    });
+                }
+            });
+
+            // Submit button animation
+            const submitBtn = document.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function(e) {
+                    this.innerHTML = '⏳ Memproses...';
+                    this.style.opacity = '0.8';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

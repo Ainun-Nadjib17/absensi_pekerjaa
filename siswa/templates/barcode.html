@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Barcode Siswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        img {
+            margin-top: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #28a745;
+        }
+
+        .btn-secondary:hover {
+            background: #1e7e34;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Barcode {{ siswa.nama }}</h1>
+
+        <p><strong>Nama:</strong> {{ siswa.nama }}</p>
+        <p><strong>Kelas:</strong> {{ siswa.kelas }}</p>
+
+        <img src="{{ siswa.barcode.url }}" width="250">
+
+        <br>
+
+        <!-- Tombol Download Barcode -->
+        <a href="{{ siswa.barcode.url }}" download="{{ siswa.nama }}_barcode.png" class="btn">
+            Download Barcode
+        </a>
+
+        <br><br>
+
+        <a href="/registrasi/" class="btn btn-secondary">Registrasi Lagi</a>
+    </div>
+</body>
+</html>
