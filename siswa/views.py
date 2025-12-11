@@ -3,6 +3,7 @@ from .forms import SiswaForm
 from .models import Siswa, Absensi
 
 import qrcode
+import base64
 from io import BytesIO
 from django.core.files.base import ContentFile
 
@@ -52,27 +53,58 @@ def absen(request, data):
 
     if request.method == "POST":
         status = request.POST.get("status")
-        bukti = request.FILES.get("bukti")
         jenis_absen = request.POST.get("jenis_absen")
+
+        # FOTO DARI KAMERA (BASE64)
+        bukti_base64 = request.POST.get("bukti_base64")
+        bukti_file = None
+
+        if bukti_base64:
+            try:
+                format, imgstr = bukti_base64.split(';base64,')
+                ext = format.split('/')[-1]
+
+                bukti_file = ContentFile(
+                    base64.b64decode(imgstr),
+                    name=f"selfie_{siswa.id}_{jenis_absen}.{ext}"
+                )
+            except:
+                bukti_file = None
+
+        # ================
+        # LOGIKA TERLAMBAT
+        # ================
 
         now = datetime.now().time()
         telat = False
 
-        # Logika telat
+        # ABSEN MASUK
         if jenis_absen == "Masuk":
             batas = time(8, 0)
+
+            # SHIFT MALAM: masuk jam 19.00
+            if siswa.shift.lower() == "malam":
+                batas = time(19, 0)
+
             if now > batas:
                 telat = True
 
+        # ABSEN PULANG
         elif jenis_absen == "Pulang":
             batas = time(16, 0)
+
+            # SHIFT MALAM: pulang jam 06.00
+            if siswa.shift.lower() == "malam":
+                batas = time(6, 0)
+
             if now < batas:
                 telat = True
 
+        # SIMPAN ABSENSI
         Absensi.objects.create(
             siswa=siswa,
             status=status,
-            bukti_surat=bukti,
+            bukti_surat=bukti_file,
             jenis_absen=jenis_absen,
             terlambat=telat
         )
